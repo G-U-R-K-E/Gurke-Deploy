@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 20-21",
+    "eingaben": {"brutto": "2500", "pendlerpauschale": "58", "pendlereuro": "12"},
+    "soll": {"sv": "434.25", "lst_bmg": "2007.75", "lst": "136.78", "auszahlung": "1928.97"}
+  },
+  {
+    "id": 2,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 22-23",
+    "eingaben": {"brutto": "3750", "anzahl_Kinder_AVAB": 1, "anspruch_fabo": true, "kinder_u18_ganz": 1, "freibetragsbescheid": "119"},
+    "soll": {"sv": "687.00", "lst_bmg": "2944.00", "lst": "211.97", "auszahlung": "2851.03"}
+  },
+  {
+    "id": 3,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 28-30",
+    "eingaben": {"brutto": "3750", "sachbezug": "974.53", "anzahl_Kinder_AVAB": 1, "anspruch_fabo": true, "kinder_ue18_ganz": 1, "freibetragsbescheid": "119"},
+    "soll": {"sv_bmg": "4724.53", "sv": "809.06", "dg_uebernahme": "56.48", "lst_bmg": "3796.47", "lst": "650.79", "auszahlung": "2290.15"}
+  },
+  {
+    "id": 4,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 37-38; KV-Teiler 143, Stundengrundlohn zuerst auf Cent",
+    "eingaben": {"brutto": "2900", "überstunden50": "15"},
+    "soll": {"geldbrutto": "3356.30", "sv": "614.87", "steuerfreie_zuschlaege": "152.10", "lst_bmg": "2589.33", "lst": "323.25", "auszahlung": "2418.18"}
+  },
+  {
+    "id": 5,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 39-40; nachgewiesene Sonntagsüberstunde",
+    "eingaben": {"brutto": "2350", "überstunden50": "8", "überstunden100": "1", "sonntagsstunden_bestaetigt": true},
+    "soll": {"geldbrutto": "2580.02", "sv": "448.15", "steuerfreie_zuschlaege": "82.15", "lst_bmg": "2049.72", "lst": "161.37", "auszahlung": "1970.50"}
+  },
+  {
+    "id": 6,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 49-50",
+    "eingaben": {"brutto": "3750", "sonderzahlungen": "3750", "jahressechstel": "7500", "anzahl_Kinder_AVAB": 1, "anspruch_fabo": true, "kinder_u18_ganz": 1, "freibetragsbescheid": "119"},
+    "soll": {"sv": "687.00", "svsonder": "640.13", "lst": "211.97", "lst_sb": "149.39", "auszahlung": "5811.51"}
+  },
+  {
+    "id": 7,
+    "quelle": "Lohnverrechnung_Wien_2026.pptx, Folien 51-53. Vorherige SZ-LSt-BMG: 8750 - 810.83 - 682.80 = 7256.37, vor 620-Freibetrag",
+    "eingaben": {"monat": 11, "brutto": "4750", "sonderzahlungen": "4750", "jahressechstel": "9500", "bisherige_sonderzahlungen": "8750", "bisherige_sz_lst_bmg": "7256.37", "ecard": true},
+    "soll": {"sv": "870.20", "svsonder": "810.83", "sz_im_sechstel": "750.00", "lst_bmg": "7170.15", "lst": "2213.23", "lst_sb": "37.32", "ecard": "26.85", "auszahlung": "5541.57"}
+  }
+]
