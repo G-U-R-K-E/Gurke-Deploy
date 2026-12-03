@@ -1,63 +1,66 @@
-# Lohnverrechnung — Ausgangsprojekt Wien 2026
+# Gurke-Deploy
 
-Lokale Python-Desktopanwendung als Ausgangsbasis für das Schulprojekt
-**Lohnverrechnung 2026/27**. Sie verwaltet Personen und Mitarbeiter:innen in
-SQLite und berechnet die freigegebenen Wien-2026-Referenzfälle.
+[![Python 3.11 | 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![CustomTkinter 5.2.2](https://img.shields.io/badge/UI-CustomTkinter%205.2.2-1F2937?style=flat-square)](https://github.com/TomSchimansky/CustomTkinter)
+[![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Ruff](https://img.shields.io/badge/Code%20Style-Ruff-261230?style=flat-square&logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
 
-> **Projektstand:** Dieses Repository enthält die Desktop-Vorlage mit
-> Tkinter/CustomTkinter. React, REST-API, historische Datenhaltung und
-> gespeicherte Abrechnungsergebnisse sind geplante Projektziele und hier noch
-> nicht umgesetzt. Die Anwendung ist keine vollständige oder produktive
-> Lohnverrechnungssoftware.
+Local Python desktop baseline for the G.U.R.K.E Austrian payroll project. It stores fictional employee records in SQLite and calculates monthly payroll previews for all seven approved Vienna 2026 reference cases.
 
-## Schnellstart
+**Current scope:** Desktop prototype only. Payroll previews are not persisted yet. The planned FastAPI backend, React/TypeScript frontend, historical persistence, and English/German localization are under development and not part of this baseline.
 
-Benötigt Python 3.11 oder 3.12 mit Tk/Tcl. Die Befehle sind für PowerShell im
-Repository-Verzeichnis geschrieben:
+## Quick Start
+
+Requires **Python 3.11 or 3.12** with Tk/Tcl (`tkinter`). Run from the repository root in PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe seed_demo.py
+.\.venv\Scripts\python.exe seed_demo.py --db demo_2026.db
 .\.venv\Scripts\python.exe main.py --db demo_2026.db
 ```
 
-`seed_demo.py` erstellt eine neue Datenbank mit sieben fiktiven Fällen. Es
-überschreibt keine vorhandene Datei; wähle bei Bedarf mit `--db` einen neuen
-Dateinamen. In der Abrechnungsansicht entsprechen die IDs 1–7 den
-Referenzbeispielen.
+`seed_demo.py` generates a fresh SQLite database with seven fictional employees matching the Vienna 2026 reference cases (IDs 1 to 7). It refuses to overwrite existing files; pass a different filename with `--db` if needed.
 
-## Tests
+## Running Tests & Linting
+
+Run the test suite:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Die Tests decken die sieben Referenzfälle, Grenz- und Fehlerfälle,
-Stammdatenzugriffe und die Desktop-Oberfläche ab. Die GUI-Tests benötigen
-CustomTkinter sowie eine nutzbare Tk-/Desktop-Umgebung. Ohne GUI-Abhängigkeit
-wird diese Testgruppe übersprungen; das ist keine vollständige Prüfung.
+GUI tests require `customtkinter` and an active desktop session. If they are skipped, treat the test run as partial.
 
-## Projektstruktur
+Lint and check formatting on new or modified files with [Ruff](https://docs.astral.sh/ruff/) (configured in [`pyproject.toml`](pyproject.toml)):
 
-- `modules/Abrechnung.py` — Berechnung und Rundung mit `Decimal`.
-- `modules/person.py`, `modules/employee.py` — Personen- und Mitarbeiterdaten.
-- `modules/dbms.py` — SQLite-Zugriff.
-- `modules/gui.py` — Desktop-Oberfläche.
-- `tests/referenzfaelle_2026.json` — Testeingaben und Sollwerte für alle
-  sieben Wien-2026-Fälle.
-- `seed_demo.py` — reproduzierbares Anlegen einer lokalen Demo-Datenbank.
-- `README.txt` — ausführliche fachliche Annahmen, Grenzen und Bedienhinweise.
+```powershell
+.\.venv\Scripts\python.exe -m pip install ruff
+.\.venv\Scripts\ruff.exe check <modified_files>
+.\.venv\Scripts\ruff.exe format --check <modified_files>
+```
 
-## Fachlicher Umfang
+Existing baseline modules in `modules/` are updated to match Ruff rules as they get refactored.
 
-Die Vorlage konzentriert sich auf vollversicherte Arbeiter:innen und
-Angestellte in Wien für 2026 und ganze Abrechnungsmonate. Sie enthält
-laufende Bezüge, Sonderzahlungen und die in den sieben Referenzfällen
-beschriebenen Regeln. Vereinfachungen und nicht abgebildete Sonderfälle sind
-in [`README.txt`](README.txt) dokumentiert.
+## Project Layout
 
-Die Projektbeschreibung und Fachunterlagen liegen im
-[Documents-Repository](https://github.com/G-U-R-K-E/Documents). Ergebnisse
-aus den Referenzfällen sind Unterrichts- und Testwerte, keine individuelle
-Lohn- oder Rechtsberatung.
+| Path | Description |
+| --- | --- |
+| `main.py` | Desktop entry point (supports `--db <path>`) |
+| `seed_demo.py` | Creates a local demo database with the 7 reference cases |
+| `modules/Abrechnung.py` | Payroll calculation and `Decimal` (`ROUND_HALF_UP`) rounding |
+| `modules/person.py`, `modules/employee.py` | Person and employee master data models |
+| `modules/dbms.py` | SQLite access layer |
+| `modules/gui.py` | CustomTkinter desktop interface |
+| `tests/` | Unit, database, GUI tests, and `referenzfaelle_2026.json` |
+| `pyproject.toml` | Project metadata and Ruff configuration |
+| `README.baseline.txt` | Original German teaching baseline notes (unmodified legacy reference) |
+
+## Documentation & Standards
+
+Guidelines, reference PDFs, and central changelogs live in [G-U-R-K-E/Documents](https://github.com/G-U-R-K-E/Documents):
+
+- [Coding Standards](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/coding-standards.md)
+- [Git & Commit Workflow](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/git-and-commits.md)
+- [Changelog Policy](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/changelog-policy.md)
+- [Central Changelogs](https://github.com/G-U-R-K-E/Documents/tree/main/changelogs)
