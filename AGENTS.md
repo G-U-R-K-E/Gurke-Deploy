@@ -46,6 +46,7 @@ python -m venv .venv
 | `tests/referenzfaelle_2026.json` | Inputs and expected results of the seven reference cases |
 | `seed_demo.py` | Creates a reproducible demo database |
 | `docs/STYLE_GUIDE.md` | Binding code, architecture, test, and commit conventions |
+| `CLAUDE.md`, `GEMINI.md` | Entry files for Claude Code and Gemini CLI; they import `AGENTS.md`, so edit `AGENTS.md` only |
 
 ## Conventions
 

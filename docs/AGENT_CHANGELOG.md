@@ -138,3 +138,39 @@ style guides für deploy docstrings wo sinvoll wichtig (bei Klassen und Funktion
   `AGENTS.md`: all resolve.
 - Python tests not run: no Python code changed. Existing code was not
   reformatted; the new rules apply to new and changed code.
+
+### 003
+
+**Timestamp (Europe/Vienna):** `2026-12-03T14:27:00+01:00`
+
+**Summary:** Added `CLAUDE.md` and `GEMINI.md` as thin entry files that import
+`AGENTS.md` (`@AGENTS.md` for Claude Code, `@./AGENTS.md` for Gemini CLI), so
+all three agent files exist without duplicated content. Listed both in the
+`AGENTS.md` project structure.
+
+**Prompt (verbatim):**
+
+```text
+in den foldern befinden sich agents.md files baue noch welche für gemeni und claude alle 3 sollen drinnen sein
+```
+
+**Files changed:**
+
+- `CLAUDE.md`
+- `GEMINI.md`
+- `AGENTS.md`
+- `CHANGELOG.md`
+- `docs/AGENT_CHANGELOG.md`
+
+**Sources:**
+
+- https://code.claude.com/docs/en/memory (CLAUDE.md imports with `@path`)
+- https://github.com/google-gemini/gemini-cli/blob/main/docs/core/memport.md
+  (GEMINI.md imports with `@path`)
+- `AGENTS.md`
+
+**Checks and results:**
+
+- Checked relative links in `CLAUDE.md` and `GEMINI.md`: `AGENTS.md` exists.
+- Python tests not run: no Python code changed.
+- Import behavior not tested in a live Claude Code or Gemini CLI session.
