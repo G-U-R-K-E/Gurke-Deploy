@@ -42,7 +42,7 @@ python -m venv .venv
 ## Non-Negotiable Code & Domain Rules
 
 - **English only:** Write all new code identifiers, comments, docstrings, documentation, and commits in clean English.
-- **End-user localization (i18n):** For the planned React frontend, never hardcode user-visible UI strings — route all copy through localization keys supporting English and German.
+- **End-user localization (i18n):** For the planned React frontend, never hardcode user-visible UI strings; route all copy through localization keys supporting English and German.
 - **Tooling-enforced style:** Follow [`pyproject.toml`](pyproject.toml) (Ruff: PEP 8, imports, Python 3.11+ syntax, type hints, Google-style docstrings). Apply full rules to all new and modified code; never mix unrelated legacy reformatting into functional commits.
 - **Docstrings:** Add Google-style docstrings (PEP 257) to every module, public class, public function, and public method. Do **not** add a docstring to `__init__` when the class docstring documents constructor `Args:` (`D107` ignored). For future TypeScript/React code, use TSDoc (`/** ... */`) on all exported functions, hooks, classes, services, and components.
 - **Money & dates:** Use `Decimal` created from strings (`Decimal("0.2038")`) with `ROUND_HALF_UP` cent rounding. Never use `float` for monetary amounts (and treat API amounts as `string` in TypeScript). Use `datetime.date` and ISO 8601 (`YYYY-MM-DD`) internally.
@@ -56,8 +56,8 @@ python -m venv .venv
   - Do **not** create `CHANGELOG.md` or `AGENT_CHANGELOG.md` files inside `Gurke-Deploy`.
   - Update changelogs **once per completed file-changing task/session** (never per intermediate checkpoint commit), listing all session commit SHAs:
     1. Resolve the human contributor's GitHub handle (`gh api user --jq .login`, fallback `git config user.name`). Never credit the AI.
-    2. Update `../Documents/changelogs/contributors/<GitHubHandle>.md` — **automatically create this file** from `../Documents/changelogs/contributors/000_example.md` if it does not exist yet.
-    3. Create a full session log at `../Documents/changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md` following `../Documents/changelogs/agent/000_example.md` — include all required sections: Metadata (`Timestamp (Europe/Vienna)`, `Contributor`, `Agent / Tool & Model`, `Repository & Branch`, `Commits`, `Contributor Log`), `Summary & Goal`, verbatim `User Prompts`, `Agent Response & Key Decisions`, `Files Changed`, `Sources & References`, `Verification & Checks`, and `Open Issues & Follow-ups`.
+    2. Update `../Documents/changelogs/contributors/<GitHubHandle>.md` (**automatically create this file** from `../Documents/changelogs/contributors/000_example.md` if it does not exist yet).
+    3. Create a full session log at `../Documents/changelogs/agent/YYYY-MM-DD_HHMM_<GitHubHandle>_<slug>.md` following `../Documents/changelogs/agent/000_example.md`, including all required sections: Metadata (`Timestamp (Europe/Vienna)`, `Contributor`, `Agent / Tool & Model`, `Repository & Branch`, `Commits`, `Contributor Log`), `Summary & Goal`, verbatim `User Prompts`, `Agent Response & Key Decisions`, `Files Changed`, `Sources & References`, `Verification & Checks`, and `Open Issues & Follow-ups`.
     4. When committing, record the changelog update as its own separate commit in `../Documents` (`docs(changelog): log <short-topic>`).
   - **Fallback if `../Documents` is unreachable:** Never create fallback changelog files in `Gurke-Deploy`; print the ready-to-save entries in your reply and tell the user the exact target paths in `Documents/changelogs/`.
 

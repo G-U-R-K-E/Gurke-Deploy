@@ -1,7 +1,7 @@
 [project]
 name = "gurke"
 version = "0.1.0"
-description = "G.U.R.K.E — Austrian payroll reference and engineering project (Vienna 2026)"
+description = "G.U.R.K.E - Austrian payroll reference and engineering project (Vienna 2026)"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
