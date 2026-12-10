@@ -60,6 +60,7 @@ Existing baseline modules in `modules/` are updated to match Ruff rules as they 
 
 Guidelines, reference PDFs, and central changelogs live in [G-U-R-K-E/Documents](https://github.com/G-U-R-K-E/Documents):
 
+- Project Briefs (read both; prefer `Verbesserte_Angabe.pdf` on any differences): [`Verbesserte_Angabe.pdf`](https://github.com/G-U-R-K-E/Documents/blob/main/Input/Verbesserte_Angabe.pdf) (primary) and [`LV_Projektbeschreibung_2026_2027.pdf`](https://github.com/G-U-R-K-E/Documents/blob/main/Input/LV_Projektbeschreibung_2026_2027.pdf) (original)
 - [Coding Standards](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/coding-standards.md)
 - [Git & Commit Workflow](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/git-and-commits.md)
 - [Changelog Policy](https://github.com/G-U-R-K-E/Documents/blob/main/guidelines/changelog-policy.md)

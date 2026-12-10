@@ -11,6 +11,12 @@ Before implementing non-trivial changes, committing, or updating changelogs, **a
 - `../Documents/guidelines/git-and-commits.md`
 - `../Documents/guidelines/changelog-policy.md`
 
+Before planning, implementing, or reviewing project requirements, **always read both** project briefs in `../Documents/Input/` when accessible:
+- `../Documents/Input/Verbesserte_Angabe.pdf` (**primary source:** updated project brief, always preferred)
+- `../Documents/Input/LV_Projektbeschreibung_2026_2027.pdf` (**secondary source:** original project brief, supplementary context)
+
+Reading both PDFs is mandatory. Whenever requirements or details overlap or differ between them, **always prefer `../Documents/Input/Verbesserte_Angabe.pdf` over `../Documents/Input/LV_Projektbeschreibung_2026_2027.pdf`**, and use `LV_Projektbeschreibung_2026_2027.pdf` only for supplementary details not superseded by `Verbesserte_Angabe.pdf`.
+
 ## Project Context
 
 - **Current baseline:** Local Python 3.11/3.12 desktop application (CustomTkinter 5.2.2, SQLite, `unittest`) implementing employee master data and payroll preview calculations for the seven approved Vienna 2026 reference cases.
